@@ -1,3 +1,4 @@
+import { pascalCase } from 'change-case-all';
 import { appliesOnBlock } from '../utils.js';
 import { FieldName, Pattern, TypeName, TypeNamePattern } from './pattern.js';
 import {
@@ -27,7 +28,7 @@ export class Config {
   };
 
   static customScalars = (config: FlutterFreezedPluginConfig, graphqlScalar: string): string => {
-    return config.customScalars?.[graphqlScalar] ?? DART_SCALARS[graphqlScalar] ?? graphqlScalar;
+    return config.customScalars?.[graphqlScalar] ?? DART_SCALARS[graphqlScalar] ?? pascalCase(graphqlScalar);
   };
 
   static defaultValues = (
